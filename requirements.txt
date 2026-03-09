@@ -1,0 +1,10 @@
+streamlit
+python-telegram-bot==21.0.1
+python-dotenv
+openai
+psycopg2-binary
+plotly
+XlsxWriter
+reportlab
+google-generativeai
+sqlalchemy

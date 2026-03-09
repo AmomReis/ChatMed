@@ -1,0 +1,127 @@
+/* ============================
+   THEME VARIABLES
+============================ */
+:root{
+  --primary: #00647D;
+  --secondary: #00455D;
+  --dark: #00283F;
+  --light-bg: #F4F6F8;
+}
+
+/* ============================
+   BASE
+============================ */
+body { background-color: var(--light-bg); }
+h1, h2, h3 { color: var(--dark); }
+
+/* ============================
+   SIDEBAR (texto branco)
+============================ */
+section[data-testid="stSidebar"]{
+  background-color: var(--secondary);
+}
+
+/* Mantém TODOS os textos do sidebar brancos (inclui "Filtros") */
+section[data-testid="stSidebar"] *{
+  color: white !important;
+}
+
+/* ============================
+   FIX SELECTBOX / MULTISELECT
+   (texto escuro dentro da caixa branca)
+============================ */
+
+/* A “caixa” do select continua branca */
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div{
+  background-color: white !important;
+  border-radius: 10px !important;
+}
+
+/* Texto do valor selecionado/placeholder dentro do select */
+section[data-testid="stSidebar"] div[data-baseweb="select"] span{
+  color: var(--dark) !important;
+}
+
+/* Quando houver input (busca) dentro do select */
+section[data-testid="stSidebar"] div[data-baseweb="select"] input{
+  color: var(--dark) !important;
+}
+
+/* Lista do dropdown (quando abre): texto escuro */
+div[role="listbox"] *{
+  color: var(--dark) !important;
+}
+
+/* ============================
+   BUTTONS
+============================ */
+.stButton > button,
+.stDownloadButton > button{
+  background-color: var(--primary) !important;
+  color: white !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+
+/* --- FIX DEFINITIVO: texto visível dentro do select/multiselect --- */
+
+/* garante que a “caixa” continue branca */
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div{
+  background-color: #ffffff !important;
+}
+
+/* valor selecionado / placeholder (BaseWeb renderiza como divs) */
+section[data-testid="stSidebar"] div[data-baseweb="select"] [class*="SingleValue"],
+section[data-testid="stSidebar"] div[data-baseweb="select"] [class*="Placeholder"],
+section[data-testid="stSidebar"] div[data-baseweb="select"] div{
+  color: #00283F !important; /* seu DARK */
+}
+
+/* input de busca quando existe */
+section[data-testid="stSidebar"] div[data-baseweb="select"] input{
+  color: #00283F !important;
+  -webkit-text-fill-color: #00283F !important; /* importante no Chrome */
+}
+
+/* ícone/setinha e “x” do multiselect (mantém visível) */
+section[data-testid="stSidebar"] div[data-baseweb="select"] svg{
+  fill: #00283F !important;
+}
+
+/* dropdown aberto (lista) */
+div[role="listbox"] div,
+div[role="listbox"] span{
+  color: #00283F !important;
+}
+
+/* Centraliza a área do login e dá espaçamento */
+.login-wrap{
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* “Card” do login: maior e responsivo */
+.login-card{
+  width: 100%;
+  max-width: 700px;       /* <- deixa maior (aumente se quiser) */
+  padding: 28px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+  backdrop-filter: blur(8px);
+}
+
+/* Em telas menores, aumenta o “respiro” e garante boa leitura */
+@media (max-width: 480px){
+  .login-wrap{ padding: 14px; }
+  .login-card{
+    max-width: 100%;
+    padding: 18px;
+    border-radius: 14px;
+  }
+}
+
