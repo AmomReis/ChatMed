@@ -2,4 +2,4 @@ python -m streamlit run app.py
 
 python -m streamlit run pages\admin.py
 
-python chat_bot\bot.py
+python -m chat_bot.bot

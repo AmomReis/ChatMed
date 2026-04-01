@@ -62,9 +62,6 @@ def render_sidebar(
                 if st.button("📊 Dashboard (Admin)", use_container_width=True):
                     st.switch_page("pages/admin.py")
 
-                if st.button("🩺 Área do Paciente", use_container_width=True):
-                    st.switch_page("pages/patient.py")
-
             elif current_role == "patient":
                 if st.button("🩺 Área do Paciente", use_container_width=True):
                     st.switch_page("pages/patient.py")

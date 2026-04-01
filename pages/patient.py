@@ -65,66 +65,6 @@ def load_escores_da_sessao(sessao_id: int | str) -> pd.DataFrame:
     )
     return pd.DataFrame(resp.data or [])
 
-
-def load_perguntas_respostas(sessao_id: int | str) -> pd.DataFrame:
-    """
-    Tenta nested select. Se falhar (relacionamento não reconhecido),
-    faz fallback em duas consultas.
-    """
-    try:
-        resp = (
-            supabase.table("respostas")
-            .select("resposta_texto, data_resposta, pergunta_id, perguntas(numero_pergunta, condicao, texto_pergunta)")
-            .eq("sessao_id", sessao_id)
-            .execute()
-        )
-
-        rows = []
-        for item in (resp.data or []):
-            p = item.get("perguntas") or {}
-            rows.append({
-                "numero_pergunta": p.get("numero_pergunta"),
-                "condicao": p.get("condicao"),
-                "texto_pergunta": p.get("texto_pergunta"),
-                "resposta_texto": item.get("resposta_texto"),
-                "data_resposta": item.get("data_resposta"),
-            })
-
-        df = pd.DataFrame(rows)
-        if not df.empty and "numero_pergunta" in df.columns:
-            df = df.sort_values(by=["numero_pergunta"], ascending=True)
-        return df
-
-    except Exception:
-        # Fallback: pega respostas simples
-        resp_r = (
-            supabase.table("respostas")
-            .select("pergunta_id, resposta_texto, data_resposta")
-            .eq("sessao_id", sessao_id)
-            .execute()
-        )
-        r_df = pd.DataFrame(resp_r.data or [])
-        if r_df.empty:
-            return r_df
-
-        # Pega perguntas envolvidas
-        ids = r_df["pergunta_id"].dropna().unique().tolist()
-        resp_p = (
-            supabase.table("perguntas")
-            .select("pergunta_id, numero_pergunta, condicao, texto_pergunta")
-            .in_("pergunta_id", ids)
-            .execute()
-        )
-        p_df = pd.DataFrame(resp_p.data or [])
-
-        # Junta
-        df = r_df.merge(p_df, on="pergunta_id", how="left")
-        df = df[["numero_pergunta", "condicao", "texto_pergunta", "resposta_texto", "data_resposta"]]
-        if "numero_pergunta" in df.columns:
-            df = df.sort_values("numero_pergunta")
-        return df
-
-
 def load_evolucao(paciente_id: int | str) -> pd.DataFrame:
     """
     Tenta nested select (sessoes -> escores).
@@ -262,20 +202,6 @@ if escores_df.empty:
     st.info("Ainda não há escores para esta sessão.")
 else:
     st.bar_chart(escores_df.set_index("dominio")["escore"])
-
-st.markdown("---")
-
-# ==========================================================
-# Perguntas e Respostas
-# ==========================================================
-st.subheader("📝 Perguntas e respostas")
-pr_df = load_perguntas_respostas(sessao_id)
-
-if pr_df.empty:
-    st.info("Ainda não há respostas registradas para esta sessão.")
-else:
-    cols = [c for c in ["numero_pergunta", "condicao", "texto_pergunta", "resposta_texto"] if c in pr_df.columns]
-    st.dataframe(pr_df[cols], use_container_width=True, hide_index=True)
 
 st.markdown("---")
 
