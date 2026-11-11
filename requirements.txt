@@ -8,3 +8,5 @@ XlsxWriter
 reportlab
 google-generativeai
 sqlalchemy
+supabase
+pandas
